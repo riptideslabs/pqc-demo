@@ -8,7 +8,9 @@ It is shaped like [core-demo](https://github.com/riptideslabs/core-demo): unmodi
 
 **Only the key exchange.** Every mTLS handshake between Riptides nodes negotiates `X25519MLKEM768` (codepoint `0x11ec`): an X25519 exchange and an ML-KEM-768 encapsulation, both feeding the session keys. An attacker who records the traffic today has to break both to read it later.
 
-**Certificates and signatures are still classical.** The workload certificates are ECDSA, and ML-DSA is switched off in the driver. So this protects against *record now, decrypt later*, the threat to data in transit today. It does not protect against a future attacker with a quantum computer forging certificates in a live handshake; that needs post-quantum signatures, which this demo does not show.
+**Certificates and signatures are still classical.** Workload certificates are signed with ECDSA or RSA; post-quantum signatures are not in use. So this protects against *record now, decrypt later*, the threat to data in transit today. It does not protect against a future attacker with a quantum computer forging certificates in a live handshake; that needs post-quantum signatures, which this demo does not show.
+
+The Riptides docs describe the design, including the symmetric layer, in [Quantum Safety](https://docs.riptides.io/concepts/kernel-module/#quantum-safety).
 
 ## The acts
 
@@ -44,7 +46,7 @@ Every act checks what it needs first (the driver's `features` and `kex_groups` f
 
 ## 1. A control plane and the CLI
 
-As in core-demo: sign up at <https://console.riptides.io>, install `riptides-cli` (`brew install --cask riptides-cli`, or the packages on <https://github.com/riptides-packages/daemon/releases>), and log in:
+As in core-demo, and as the [Riptides docs](https://docs.riptides.io) describe: sign up at <https://console.riptides.io>, install `riptides-cli` (`brew install --cask riptides-cli`, or the packages on <https://github.com/riptides-packages/daemon/releases>), and log in:
 
 ```bash
 riptides-cli context add --url https://<your-env>.console.riptides.io

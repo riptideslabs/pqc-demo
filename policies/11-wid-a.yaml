@@ -1,0 +1,32 @@
+# Node A's two clients, scoped to A's daemon.
+apiVersion: core.riptides.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: pqc-a-curl
+  namespace: riptides-system
+spec:
+  workloadID: pqc/a/curl
+  scope:
+    daemon:
+      id: ${A_DAEMON_WID}
+  selectors:
+    - "process:name": curl
+  connection:
+    tls:
+      mode: MUTUAL
+---
+apiVersion: core.riptides.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: pqc-a-redis-cli
+  namespace: riptides-system
+spec:
+  workloadID: pqc/a/redis-cli
+  scope:
+    daemon:
+      id: ${A_DAEMON_WID}
+  selectors:
+    - "process:name": redis-cli
+  connection:
+    tls:
+      mode: MUTUAL

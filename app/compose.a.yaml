@@ -1,0 +1,28 @@
+# Node A, the client side. Unmodified upstream images, host networking,
+# plaintext: nothing here knows about TLS, certificates or Riptides.
+# B_NAME comes from .env, which `make up` writes next to this file.
+name: pqc-a
+
+services:
+  # One-off requests from the acts: `exec pqc-client curl http://<B>:8080/...`
+  client:
+    image: curlimages/curl:latest
+    container_name: pqc-client
+    network_mode: host
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command: ["sleep infinity"]
+
+  # Writes a secret to B's Redis every few seconds over plain RESP, opening a
+  # fresh connection (and so a fresh handshake) each time.
+  redis-cli:
+    image: redis:7-alpine
+    container_name: pqc-redis-cli
+    network_mode: host
+    restart: unless-stopped
+    entrypoint: ["sh", "/loop.sh"]
+    environment:
+      REDIS_HOST: ${B_NAME}
+      INTERVAL: "4"
+    volumes:
+      - ./redis-loop.sh:/loop.sh:ro

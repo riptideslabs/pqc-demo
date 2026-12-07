@@ -1,0 +1,22 @@
+# Act 5: B's httpbin refuses any peer that cannot do a hybrid key exchange.
+# The same identity as 10-wid-b.yaml, plus requirePostQuantum.
+apiVersion: core.riptides.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: pqc-b-httpbin
+  namespace: riptides-system
+spec:
+  workloadID: pqc/b/httpbin
+  scope:
+    daemon:
+      id: ${B_DAEMON_WID}
+  selectors:
+    - "process:name": go-httpbin
+  connection:
+    tls:
+      mode: MUTUAL
+      requirePostQuantum: true
+  allowedSPIFFEIDs:
+    inbound:
+      - spiffe://${TRUST_DOMAIN}/pqc/a/curl
+      - spiffe://${TRUST_DOMAIN}/pqc/c/curl

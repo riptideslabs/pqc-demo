@@ -1,0 +1,36 @@
+# Node C's identified workloads: a client that calls B, and a server that A
+# calls. Its plain nginx gets no identity at all.
+apiVersion: core.riptides.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: pqc-c-curl
+  namespace: riptides-system
+spec:
+  workloadID: pqc/c/curl
+  scope:
+    daemon:
+      id: ${C_DAEMON_WID}
+  selectors:
+    - "process:name": curl
+  connection:
+    tls:
+      mode: MUTUAL
+---
+apiVersion: core.riptides.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: pqc-c-legacy
+  namespace: riptides-system
+spec:
+  workloadID: pqc/c/legacy
+  scope:
+    daemon:
+      id: ${C_DAEMON_WID}
+  selectors:
+    - "process:name": go-httpbin
+  connection:
+    tls:
+      mode: MUTUAL
+  allowedSPIFFEIDs:
+    inbound:
+      - spiffe://${TRUST_DOMAIN}/pqc/a/curl

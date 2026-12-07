@@ -1,0 +1,25 @@
+# Act 5: the identity still requires post-quantum, and one egress rule turns
+# it off for one destination. A rule's false is an exception; a rule that
+# leaves the field unset inherits the identity's value.
+apiVersion: core.riptides.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: pqc-a-curl
+  namespace: riptides-system
+spec:
+  workloadID: pqc/a/curl
+  scope:
+    daemon:
+      id: ${A_DAEMON_WID}
+  selectors:
+    - "process:name": curl
+  connection:
+    tls:
+      mode: MUTUAL
+      requirePostQuantum: true
+  egress:
+    - selectors:
+        - app: pqc-c-plain
+      connection:
+        tls:
+          requirePostQuantum: false

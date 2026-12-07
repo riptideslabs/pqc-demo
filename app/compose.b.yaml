@@ -1,0 +1,21 @@
+# Node B, the server side. Unmodified upstream images, host networking,
+# plaintext.
+name: pqc-b
+
+services:
+  httpbin:
+    image: mccutchen/go-httpbin:2.25
+    container_name: pqc-httpbin
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+
+  redis:
+    image: redis:7-alpine
+    container_name: pqc-redis
+    network_mode: host
+    restart: unless-stopped
+    # Protected mode refuses remote clients when no password is set.
+    command: ["redis-server", "--protected-mode", "no"]

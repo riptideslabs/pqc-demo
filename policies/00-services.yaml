@@ -1,0 +1,57 @@
+# Where the nodes' servers are, by name and by address: a peer may connect to
+# either, and a Service matches the destination it actually dialled.
+apiVersion: core.riptides.io/v1alpha1
+kind: Service
+metadata:
+  name: pqc-b-httpbin
+  namespace: riptides-system
+spec:
+  labels:
+    app: pqc-b-httpbin
+  addresses:
+    - address: ${B_NAME}
+      port: 8080
+    - address: ${B_IP}
+      port: 8080
+---
+apiVersion: core.riptides.io/v1alpha1
+kind: Service
+metadata:
+  name: pqc-b-redis
+  namespace: riptides-system
+spec:
+  labels:
+    app: pqc-b-redis
+  addresses:
+    - address: ${B_NAME}
+      port: 6379
+    - address: ${B_IP}
+      port: 6379
+---
+apiVersion: core.riptides.io/v1alpha1
+kind: Service
+metadata:
+  name: pqc-c-legacy
+  namespace: riptides-system
+spec:
+  labels:
+    app: pqc-c-legacy
+  addresses:
+    - address: ${C_NAME}
+      port: 8080
+    - address: ${C_IP}
+      port: 8080
+---
+apiVersion: core.riptides.io/v1alpha1
+kind: Service
+metadata:
+  name: pqc-c-plain
+  namespace: riptides-system
+spec:
+  labels:
+    app: pqc-c-plain
+  addresses:
+    - address: ${C_NAME}
+      port: 9090
+    - address: ${C_IP}
+      port: 9090
